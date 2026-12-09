@@ -1,0 +1,24 @@
+! Sample 9800 WLC snippet
+hostname WLC-9800-02
+!
+interface GigabitEthernet1
+ description Uplink to Core-B
+ ip address 10.10.20.5 255.255.255.0
+ no shutdown
+!
+wlan CORP 1 CORP-SSID
+ security wpa psk set-key ascii 0 "ChangeMe123"
+ no shutdown
+!
+WLC-9800-01#show wireless client summary
+MAC Address     AP Name        Type ID   State     Protocol Method
+-------------------------------------------------------------------
+0050.56a1.b2c3  AP-Floor2-01   WLAN 1    Run       11ax(5)  PSK
+A4-83-E7-12-34-56  AP-Floor3-02   WLAN 1    Run       11ax(6)  PSK
+f8ffc2aabb01       AP-Lobby-01    WLAN 1    Authenticating 11ac  PSK
+*Dec  8 19:02:11: %CLIENT_ORCH_LOG-5-CLIENT_ADDED_TO_RUN_STATE: Client 0050.56a1.b2c3 joined
+*Dec  8 19:03:40: %APMGR_TRACE_MESSAGE-3-WLC_GEN_ERR: AP-Floor3-02 radio failed
+*Dec  8 19:04:02: %LINK-3-UPDOWN: Interface GigabitEthernet1, changed state to down
+wlan GUEST 2 GUEST
+ no shutdown
+!
